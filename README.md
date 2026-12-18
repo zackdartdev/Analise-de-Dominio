@@ -1,27 +1,27 @@
-# Análise de domínio
+# Domain analysis
 
-Este repositório começa com um exercício de modelagem. O objetivo é definir o significado de uma operação antes de escrever o contrato de uma API. A versão atual contém apenas documentação.
+Define what a business operation means before writing its API contract. This revision contains documentation only.
 
-## No terminal
+## Terminal
 
-Na raiz do repositório, execute os comandos abaixo.
+Run these commands from the repository root.
 
 ```sh
 git ls-files
-# Veja como as regras mudaram entre revisões
+# Inspect rule changes across revisions
 git log -p -- README.md
 ```
 
-## Notas de desenvolvimento
+## Development notes
 
-### Exercício proposto · importação de pedidos
+### Example · Importing orders
 
-Um cliente enviou o mesmo pedido duas vezes. Houve duas compras ou uma tentativa de recuperar a resposta perdida?
+A customer submitted the same order twice. Did they buy twice, or retry after losing the first response?
 
-| Entrada | Comportamento proposto | Evidência para o suporte |
+| Input | Proposed behavior | Support evidence |
 | --- | --- | --- |
-| Identificador externo novo para a empresa | Criar pedido | ID interno e origem |
-| Mesmo ID e conteúdo equivalente | Retornar o pedido existente | ID original e horário da repetição |
-| Mesmo ID e quantidade diferente | Sinalizar conflito | Campos divergentes |
+| New external ID for this company | Create the order | Internal ID and source |
+| Same ID and equivalent content | Return the existing order | Original ID and retry time |
+| Same ID and a different quantity | Flag a conflict | Fields that changed |
 
-Antes de implementar, valide com a operação se o identificador é único por empresa, por loja ou por canal. A resposta define a chave de deduplicação.
+Ask operations whether IDs are unique per company, store or channel. The answer determines the deduplication key.
